@@ -67,4 +67,5 @@ text = "Sell"
 script = ExtResource("5_kbped")
 
 [connection signal="pressed" from="Button" to="FishTank" method="_on_button_pressed"]
+[connection signal="timeout" from="Button/Timer" to="FishTank" method="_on_timer_timeout"]
 [connection signal="timeout" from="Button/Timer" to="Button" method="_on_timer_timeout"]

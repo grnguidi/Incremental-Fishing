@@ -1,21 +1,26 @@
 extends Node2D
 const HUNGRY = preload("res://Props/hungryFish.tscn")
+var butt
+var oldFished : Dictionary = {}
 
-
-
+func _ready() -> void:
+	oldFished = Fishes.yourFished
 
 func _reloadSprites() -> void:
-	for i in get_children():
-		i.queue_free()
+	if Fishes.yourFished.size() == 0:
+		for i in get_children():
+			i.queue_free()
+	if oldFished.has("Hungry-fish"):
+		for j in Fishes.yourFished["Hungry-fish"] - oldFished["Hungry-fish"] :
+				var instance = HUNGRY.instantiate()
+				add_child(instance)
+				oldFished = Fishes.yourFished
 	
-	for j in Fishes.yourFished.size():
-			var instance = HUNGRY.instantiate()
-			#var randPos = Vector2($".".position.x + randi_range(-5, 5), $".".position.y + randi_range(-5, 5))
-			#var randPos = Vector2($".".position.x , $".".position.y )
-			#instance.position = Vector2(global_position.x + randi_range(5, -5),global_position.y + randi_range(5, -5))
-			add_child(instance)
-			
-
 
 func _on_button_pressed() -> void:
-	_reloadSprites()# Replace with function body.
+	butt = true
+	
+func _on_timer_timeout() -> void:
+	if butt:
+		butt = false
+		_reloadSprites()

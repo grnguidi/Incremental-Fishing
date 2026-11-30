@@ -7,4 +7,4 @@ func _pressed() -> void:
 			Globals.money += Fishes.FISHESPOOL[Fishes.yourFished.keys()[i]].price
 	
 	Fishes.yourFished.clear()
-		
+	$"../FishTank"._reloadSprites()

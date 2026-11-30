@@ -6,6 +6,7 @@ func _process(delta: float) -> void:
 	
 
 func _pressed() -> void:
+	
 	if time:
 		#Globals.money += 1
 		$Timer.start()

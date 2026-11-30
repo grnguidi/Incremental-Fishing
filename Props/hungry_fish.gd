@@ -1,16 +1,56 @@
 extends Node2D
-var spawnpointx
-var spawnpointy
+@export var spawn_width: float = 200.0   # how far left/right from the tank's center a home can be
+@export var spawn_height: float = 100.0  # how far up/down from the tank's center a home can be
+@export var swim_range: float = 80.0   # how far left/right it can swim from home, in pixels
+@export var swim_speed: float = 40.0   # pixels per second
+@export var bob_height: float = 6.0    # size of the up-and-down wave
+@export var bob_speed: float = 3.0     # speed of the up-and-down wave
+@export var max_rest: float = 1.0      # longest pause between swims, in seconds
 
+@onready var sprite: Sprite2D = $Sprite2D
+
+var origin: Vector2      # home spot
+var base_pos: Vector2    # where the fish is, not counting the bob
+var target: Vector2      # where it's swimming to right now
+var going_out := true    # true = swimming away, false = swimming home
+var rest := 0.0
+var time := 0.0
 
 func _ready() -> void:
-	spawnpointx = global_position.x
-	spawnpointy = global_position.y
-	
-	
+	origin = Vector2(
+		randf_range(-spawn_width, spawn_width),
+		randf_range(-spawn_height, spawn_height)
+	)
+	base_pos = origin
+	position = origin
+	time = randf() * TAU
+	_pick_new_target()
+
+func _pick_new_target() -> void:
+	target = origin + Vector2(randf_range(-swim_range, swim_range), randf_range(-10, 10))
+	going_out = true
 
 func _process(delta: float) -> void:
-	if (global_position.x - spawnpointx) < 20 && (global_position.y - spawnpointy) < 20:
-		global_position.x += randi_range(-1, 1)
-		global_position.y += randi_range(-1, 1)
-	
+	time += delta * bob_speed
+
+	if rest > 0:
+		rest -= delta
+	else:
+		# face the direction it's swimming
+		var dir := target.x - base_pos.x
+		if abs(dir) > 1:
+			sprite.flip_h = dir < 0  # if your fish art faces LEFT, change this to dir > 0
+
+		base_pos = base_pos.move_toward(target, swim_speed * delta)
+
+		# reached the target?
+		if base_pos.distance_to(target) < 1:
+			if going_out:
+				target = origin       # now swim back home
+				going_out = false
+			else:
+				_pick_new_target()    # home again, so pick a new spot
+			rest = randf_range(0.3, max_rest)
+
+	# add the wave bob on top of the swimming
+	position = base_pos + Vector2(0, sin(time) * bob_height)
