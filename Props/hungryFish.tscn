@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://cwo751ea2cln0"]
+
+[ext_resource type="Script" uid="uid://gbmyjpcr28dn" path="res://Props/hungry_fish.gd" id="1_2yy6w"]
+[ext_resource type="Texture2D" uid="uid://s2m3e2eecg04" path="res://Sprites/hungry fish.png" id="1_7dww2"]
+
+[node name="HungryFish" type="Node2D"]
+script = ExtResource("1_2yy6w")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_7dww2")

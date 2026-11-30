@@ -7,4 +7,6 @@ const FISHESPOOL : Dictionary = {
 var yourFished : Dictionary = {
 	
 }
+
+signal FishAdded
 	

@@ -10,7 +10,7 @@ func _pressed() -> void:
 		#Globals.money += 1
 		$Timer.start()
 		time = false
-		
+		Fishes.FishAdded.emit()
 		
 		var fishInline = Fishes.FISHESPOOL.keys().pick_random()
 		if !Fishes.yourFished.has(fishInline):
