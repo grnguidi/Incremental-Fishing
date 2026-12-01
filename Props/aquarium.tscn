@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://dr1lbrfyot3wi"]
+[gd_scene load_steps=8 format=3 uid="uid://dr1lbrfyot3wi"]
 
 [ext_resource type="Texture2D" uid="uid://dlh2a5xmlmh3u" path="res://Sprites/aquarium.png" id="1_3fdg4"]
+[ext_resource type="Script" uid="uid://doknit5ipcdea" path="res://Props/aquarium.gd" id="1_5xglo"]
 [ext_resource type="Texture2D" uid="uid://b456b5px8itxt" path="res://Sprites/water.png" id="2_5xglo"]
 [ext_resource type="Shader" uid="uid://dqa8b7cpu5guo" path="res://waterShader.gdshader" id="3_3jxjk"]
 
@@ -10,7 +11,7 @@ frequency = 0.0087
 fractal_gain = 0.98
 fractal_weighted_strength = 0.67
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vvh6j"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5xglo"]
 seamless = true
 seamless_blend_skirt = 0.643
 noise = SubResource("FastNoiseLite_j4pca")
@@ -18,11 +19,12 @@ noise = SubResource("FastNoiseLite_j4pca")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wed5f"]
 shader = ExtResource("3_3jxjk")
 shader_parameter/color = Color(0.568013, 0.709042, 0.999288, 1)
-shader_parameter/fast_noise = SubResource("NoiseTexture2D_vvh6j")
+shader_parameter/fast_noise = SubResource("NoiseTexture2D_5xglo")
 shader_parameter/speed = Vector2(0.03, 0.07)
 shader_parameter/wave_strength = 0.1
 
 [node name="Aquarium" type="Node2D"]
+script = ExtResource("1_5xglo")
 
 [node name="glass" type="Sprite2D" parent="."]
 scale = Vector2(2, 2)
@@ -38,3 +40,17 @@ texture = ExtResource("2_5xglo")
 material = SubResource("ShaderMaterial_wed5f")
 scale = Vector2(2, 2)
 texture = ExtResource("2_5xglo")
+
+[node name="glassWall" type="Area2D" parent="."]
+disable_mode = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="glassWall"]
+polygon = PackedVector2Array(-59, -29, -61, 19, -48, 51, -17, 64, 34, 64, 52, 47, 63, 25, 63, -19, 54, -35, -56, -34, -51, -42, 52, -41, 67, -22, 68, 26, 43, 66, -23, 69, -62, 46, -68, 7, -68, -30, -58, -32)
+
+[node name="SellButton" type="Button" parent="."]
+offset_left = -27.0
+offset_top = 66.0
+offset_right = 27.0
+offset_bottom = 97.0
+text = "Sell
+"

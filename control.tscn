@@ -1,12 +1,35 @@
-[gd_scene load_steps=8 format=3 uid="uid://chttxmwnc7pbt"]
+[gd_scene load_steps=14 format=3 uid="uid://chttxmwnc7pbt"]
 
 [ext_resource type="Script" uid="uid://dme046x30ebs5" path="res://control.gd" id="1_0fbet"]
 [ext_resource type="Script" uid="uid://cdnuc0pyitqus" path="res://label.gd" id="2_62e2m"]
 [ext_resource type="Script" uid="uid://b8ebdimmm446j" path="res://fish_tank.gd" id="2_fj5cn"]
 [ext_resource type="Script" uid="uid://bx2y57ip8wuge" path="res://button.gd" id="3_qtu10"]
+[ext_resource type="Texture2D" uid="uid://b456b5px8itxt" path="res://Sprites/water.png" id="3_sky72"]
+[ext_resource type="Shader" uid="uid://dqa8b7cpu5guo" path="res://waterShader.gdshader" id="4_0ytqx"]
 [ext_resource type="Script" uid="uid://046w3gttp8y2" path="res://label_2.gd" id="4_ee4bf"]
 [ext_resource type="Script" uid="uid://rl4inn5x4k2g" path="res://button_2.gd" id="5_kbped"]
 [ext_resource type="PackedScene" uid="uid://dr1lbrfyot3wi" path="res://Props/aquarium.tscn" id="7_iy58a"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pxugv"]
+noise_type = 2
+frequency = 0.0087
+fractal_gain = 0.98
+fractal_weighted_strength = 0.67
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vvh6j"]
+seamless = true
+seamless_blend_skirt = 0.643
+noise = SubResource("FastNoiseLite_pxugv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eh0v1"]
+shader = ExtResource("4_0ytqx")
+shader_parameter/color = Color(0.568013, 0.709042, 0.999288, 1)
+shader_parameter/fast_noise = SubResource("NoiseTexture2D_vvh6j")
+shader_parameter/speed = Vector2(0.03, 0.07)
+shader_parameter/wave_strength = 0.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sky72"]
+radius = 110.018
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -19,8 +42,45 @@ mouse_filter = 2
 script = ExtResource("1_0fbet")
 
 [node name="FishTank" type="Node2D" parent="."]
-position = Vector2(591, 379)
+position = Vector2(900, 450)
 script = ExtResource("2_fj5cn")
+
+[node name="tankLabel" type="Label" parent="FishTank"]
+offset_left = -332.0
+offset_top = -72.0
+offset_right = -171.0
+offset_bottom = 98.0
+script = ExtResource("4_ee4bf")
+
+[node name="water" type="Sprite2D" parent="FishTank"]
+clip_children = 1
+z_index = -1
+position = Vector2(0.999979, -1.49998)
+scale = Vector2(5.09375, 6.10938)
+texture = ExtResource("3_sky72")
+
+[node name="waterShader" type="Sprite2D" parent="FishTank/water"]
+material = SubResource("ShaderMaterial_eh0v1")
+scale = Vector2(2, 2)
+texture = ExtResource("3_sky72")
+
+[node name="Area2D" type="Area2D" parent="FishTank"]
+disable_mode = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="FishTank/Area2D"]
+polygon = PackedVector2Array(-135, -99, 135, -101, 158, 32, 118, 160, 14, 188, -117, 148, -149, 52, -138, -94, -149, -98, -154, 113, -80, 186, 89, 192, 164, 109, 157, -59, 125, -119, -151, -99)
+
+[node name="Area2D2" type="Area2D" parent="FishTank"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FishTank/Area2D2"]
+position = Vector2(3, 37)
+shape = SubResource("CircleShape2D_sky72")
+
+[node name="tankCounter" type="Label" parent="FishTank"]
+offset_left = -250.0
+offset_top = 116.0
+offset_right = -172.0
+offset_bottom = 154.0
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 0
@@ -30,7 +90,7 @@ offset_right = 379.0
 offset_bottom = 178.0
 script = ExtResource("2_62e2m")
 
-[node name="Button" type="Button" parent="."]
+[node name="fishButton" type="Button" parent="."]
 layout_mode = 0
 offset_left = 766.0
 offset_top = 28.0
@@ -39,10 +99,10 @@ offset_bottom = 170.0
 text = "fish"
 script = ExtResource("3_qtu10")
 
-[node name="Timer" type="Timer" parent="Button"]
+[node name="Timer" type="Timer" parent="fishButton"]
 wait_time = 1.5
 
-[node name="ProgressBar" type="ProgressBar" parent="Button"]
+[node name="ProgressBar" type="ProgressBar" parent="fishButton"]
 layout_mode = 0
 offset_left = 1.0
 offset_top = 150.0
@@ -51,15 +111,7 @@ offset_bottom = 177.0
 max_value = 150.0
 show_percentage = false
 
-[node name="Label2" type="Label" parent="."]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 222.0
-offset_right = 330.0
-offset_bottom = 531.0
-script = ExtResource("4_ee4bf")
-
-[node name="Button2" type="Button" parent="."]
+[node name="sellButton" type="Button" parent="."]
 layout_mode = 0
 offset_left = 776.0
 offset_top = 219.0
@@ -69,8 +121,11 @@ text = "Sell"
 script = ExtResource("5_kbped")
 
 [node name="Aquarium" parent="." instance=ExtResource("7_iy58a")]
-position = Vector2(370, 444)
+position = Vector2(355, 120)
 
-[connection signal="pressed" from="Button" to="FishTank" method="_on_button_pressed"]
-[connection signal="timeout" from="Button/Timer" to="FishTank" method="_on_timer_timeout"]
-[connection signal="timeout" from="Button/Timer" to="Button" method="_on_timer_timeout"]
+[node name="Aquarium2" parent="." instance=ExtResource("7_iy58a")]
+position = Vector2(110, 123)
+
+[connection signal="pressed" from="fishButton" to="FishTank" method="_on_button_pressed"]
+[connection signal="timeout" from="fishButton/Timer" to="FishTank" method="_on_timer_timeout"]
+[connection signal="timeout" from="fishButton/Timer" to="fishButton" method="_on_timer_timeout"]
