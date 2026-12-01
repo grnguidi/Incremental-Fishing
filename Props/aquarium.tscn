@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3 uid="uid://dr1lbrfyot3wi"]
+
+[ext_resource type="Texture2D" uid="uid://dlh2a5xmlmh3u" path="res://Sprites/aquarium.png" id="1_3fdg4"]
+[ext_resource type="Texture2D" uid="uid://b456b5px8itxt" path="res://Sprites/water.png" id="2_5xglo"]
+[ext_resource type="Shader" uid="uid://dqa8b7cpu5guo" path="res://waterShader.gdshader" id="3_3jxjk"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j4pca"]
+noise_type = 2
+frequency = 0.0087
+fractal_gain = 0.98
+fractal_weighted_strength = 0.67
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vvh6j"]
+seamless = true
+seamless_blend_skirt = 0.643
+noise = SubResource("FastNoiseLite_j4pca")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wed5f"]
+shader = ExtResource("3_3jxjk")
+shader_parameter/color = Color(0.568013, 0.709042, 0.999288, 1)
+shader_parameter/fast_noise = SubResource("NoiseTexture2D_vvh6j")
+shader_parameter/speed = Vector2(0.03, 0.07)
+shader_parameter/wave_strength = 0.1
+
+[node name="Aquarium" type="Node2D"]
+
+[node name="glass" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("1_3fdg4")
+
+[node name="water" type="Sprite2D" parent="."]
+clip_children = 1
+z_index = -1
+scale = Vector2(2, 2)
+texture = ExtResource("2_5xglo")
+
+[node name="waterShader" type="Sprite2D" parent="water"]
+material = SubResource("ShaderMaterial_wed5f")
+scale = Vector2(2, 2)
+texture = ExtResource("2_5xglo")

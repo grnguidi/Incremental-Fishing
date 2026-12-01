@@ -16,6 +16,7 @@ var going_out := true    # true = swimming away, false = swimming home
 var rest := 0.0
 var time := 0.0
 var pick := false
+var grab_offset := Vector2.ZERO
 
 func _ready() -> void:
 	origin = Vector2(
@@ -33,7 +34,7 @@ func _pick_new_target() -> void:
 
 func _process(delta: float) -> void:
 	time += delta * bob_speed
-	print(pick)
+	print(origin)
 	
 	if !pick:
 		if rest > 0:
@@ -63,7 +64,20 @@ func _process(delta: float) -> void:
 		position += get_local_mouse_position()
 
 func _on_area_2d_mouse_entered() -> void:
-	pick = true
+	sprite.modulate = Color(1.3, 1.3, 1.3)
 
 func _on_area_2d_mouse_exited() -> void:
-	pick = false
+	sprite.modulate = Color.WHITE
+
+func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		pick = true
+		grab_offset = position - get_parent().get_local_mouse_position()
+
+func _input(event: InputEvent) -> void:
+	if pick and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and !event.pressed:
+		pick = false
+		base_pos = position   # start swimming from where it was dropped
+		origin = position       # new home
+		_pick_new_target()
+		rest = 0.0

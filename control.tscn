@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://chttxmwnc7pbt"]
+[gd_scene load_steps=8 format=3 uid="uid://chttxmwnc7pbt"]
 
 [ext_resource type="Script" uid="uid://dme046x30ebs5" path="res://control.gd" id="1_0fbet"]
 [ext_resource type="Script" uid="uid://cdnuc0pyitqus" path="res://label.gd" id="2_62e2m"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bx2y57ip8wuge" path="res://button.gd" id="3_qtu10"]
 [ext_resource type="Script" uid="uid://046w3gttp8y2" path="res://label_2.gd" id="4_ee4bf"]
 [ext_resource type="Script" uid="uid://rl4inn5x4k2g" path="res://button_2.gd" id="5_kbped"]
+[ext_resource type="PackedScene" uid="uid://dr1lbrfyot3wi" path="res://Props/aquarium.tscn" id="7_iy58a"]
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -66,6 +67,9 @@ offset_right = 1132.0
 offset_bottom = 304.0
 text = "Sell"
 script = ExtResource("5_kbped")
+
+[node name="Aquarium" parent="." instance=ExtResource("7_iy58a")]
+position = Vector2(370, 444)
 
 [connection signal="pressed" from="Button" to="FishTank" method="_on_button_pressed"]
 [connection signal="timeout" from="Button/Timer" to="FishTank" method="_on_timer_timeout"]
