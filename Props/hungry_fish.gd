@@ -15,6 +15,7 @@ var target: Vector2      # where it's swimming to right now
 var going_out := true    # true = swimming away, false = swimming home
 var rest := 0.0
 var time := 0.0
+var pick := false
 
 func _ready() -> void:
 	origin = Vector2(
@@ -32,25 +33,37 @@ func _pick_new_target() -> void:
 
 func _process(delta: float) -> void:
 	time += delta * bob_speed
+	print(pick)
+	
+	if !pick:
+		if rest > 0:
+			rest -= delta
+		else:
+			# face the direction it's swimming
+			var dir := target.x - base_pos.x
+			if abs(dir) > 1:
+				sprite.flip_h = dir < 0  # if your fish art faces LEFT, change this to dir > 0
 
-	if rest > 0:
-		rest -= delta
-	else:
-		# face the direction it's swimming
-		var dir := target.x - base_pos.x
-		if abs(dir) > 1:
-			sprite.flip_h = dir < 0  # if your fish art faces LEFT, change this to dir > 0
+			base_pos = base_pos.move_toward(target, swim_speed * delta)
 
-		base_pos = base_pos.move_toward(target, swim_speed * delta)
-
-		# reached the target?
-		if base_pos.distance_to(target) < 1:
-			if going_out:
-				target = origin       # now swim back home
-				going_out = false
-			else:
-				_pick_new_target()    # home again, so pick a new spot
-			rest = randf_range(0.3, max_rest)
+			# reached the target?
+			if base_pos.distance_to(target) < 1:
+				if going_out:
+					target = origin       # now swim back home
+					going_out = false
+				else:
+					_pick_new_target()    # home again, so pick a new spot
+				rest = randf_range(0.3, max_rest)
 
 	# add the wave bob on top of the swimming
-	position = base_pos + Vector2(0, sin(time) * bob_height)
+	if !pick:
+		position = base_pos + Vector2(0, sin(time) * bob_height)
+		
+	if pick:
+		position += get_local_mouse_position()
+
+func _on_area_2d_mouse_entered() -> void:
+	pick = true
+
+func _on_area_2d_mouse_exited() -> void:
+	pick = false
