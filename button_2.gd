@@ -8,3 +8,9 @@ func _pressed() -> void:
 	
 	Fishes.yourFished.clear()
 	$"../FishTank"._reloadSprites()
+	
+	var ok = await Leaderboard.submit_score("grn", Globals.money)
+
+	var top = await Leaderboard.fetch_top_scores()
+	for entry in top:
+		print("%s: %d" % [entry["player_name"], entry["money"]])
