@@ -1,7 +1,8 @@
 extends Node2D
 @export var edge_margin := 30.0  # keep fish this far from the border (about half a fish)
-
+var count:= 0
 @onready var circle: CollisionShape2D = $Area2D2/CollisionShape2D
+
 
 func _circle_center() -> Vector2:
 	return to_local(circle.global_position)  # works even if you move the circle
@@ -55,9 +56,16 @@ func _reloadSprites() -> void:
 			add_child(instance)
 
 func _on_button_pressed() -> void:
-	butt = true
+	if count <= Globals.fishTankSize:
+		butt = true
 
 func _on_timer_timeout() -> void:
 	if butt:
 		butt = false
 		_reloadSprites()
+		
+func _process(delta: float) -> void:
+
+	for child in get_parent().get_children():  # the parent is FishTank
+		if child.is_in_group("fish") and !child.is_queued_for_deletion():
+			count += 1

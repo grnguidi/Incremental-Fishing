@@ -4,11 +4,10 @@ var time = true
 func _process(delta: float) -> void:
 	$ProgressBar.value = $Timer.time_left * 100
 	
-
+	
 func _pressed() -> void:
 	
-	if time:
-		#Globals.money += 1
+	if time && Globals.fishInTank < Globals.fishTankSize:
 		$Timer.start()
 		time = false
 		Fishes.FishAdded.emit()
@@ -18,9 +17,7 @@ func _pressed() -> void:
 			Fishes.yourFished[fishInline] = 1
 		else:
 			Fishes.yourFished[fishInline] += 1
-			
-
-
+				
 func _on_timer_timeout() -> void:
 	if !time:
 		time = true
