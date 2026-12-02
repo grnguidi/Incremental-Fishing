@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://dr1lbrfyot3wi"]
+[gd_scene load_steps=9 format=3 uid="uid://dr1lbrfyot3wi"]
 
 [ext_resource type="Texture2D" uid="uid://dlh2a5xmlmh3u" path="res://Sprites/aquarium.png" id="1_3fdg4"]
 [ext_resource type="Script" uid="uid://doknit5ipcdea" path="res://Props/aquarium.gd" id="1_5xglo"]
 [ext_resource type="Texture2D" uid="uid://b456b5px8itxt" path="res://Sprites/water.png" id="2_5xglo"]
 [ext_resource type="Shader" uid="uid://dqa8b7cpu5guo" path="res://waterShader.gdshader" id="3_3jxjk"]
+[ext_resource type="Script" uid="uid://0c4nwlpp3ecj" path="res://Props/aquarium_label.gd" id="5_3jxjk"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_j4pca"]
 noise_type = 2
@@ -48,9 +49,15 @@ disable_mode = 1
 polygon = PackedVector2Array(-59, -29, -61, 19, -48, 51, -17, 64, 34, 64, 52, 47, 63, 25, 63, -19, 54, -35, -56, -34, -51, -42, 52, -41, 67, -22, 68, 26, 43, 66, -23, 69, -62, 46, -68, 7, -68, -30, -58, -32)
 
 [node name="SellButton" type="Button" parent="."]
-offset_left = -27.0
-offset_top = 66.0
-offset_right = 27.0
-offset_bottom = 97.0
+offset_left = -54.0
+offset_top = 67.0
+offset_bottom = 98.0
 text = "Sell
 "
+
+[node name="aquariumLabel" type="Label" parent="."]
+offset_left = 4.0
+offset_top = 70.0
+offset_right = 44.0
+offset_bottom = 93.0
+script = ExtResource("5_3jxjk")

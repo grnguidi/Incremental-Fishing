@@ -1,12 +1,18 @@
-extends Node2D
+extends FishContainer
+# The fish tank: spawns caught fish inside its circle and keeps them from swimming out.
 @export var edge_margin := 30.0  # keep fish this far from the border (about half a fish)
+# NOTE: only used by _process and _on_button_pressed below, which don't count correctly
+# (see the notes there).
 var count:= 0
+# The circle shape in the scene that marks where fish can swim.
 @onready var circle: CollisionShape2D = $Area2D2/CollisionShape2D
 
 
+# The circle's center, in the fish tank's own coordinates.
 func _circle_center() -> Vector2:
 	return to_local(circle.global_position)  # works even if you move the circle
 
+# The circle's radius minus the margin, so fish don't poke over the edge.
 func _usable_radius() -> float:
 	return circle.shape.radius - edge_margin
 
@@ -19,12 +25,9 @@ func random_point_in_circle() -> Vector2:
 func clamp_to_circle(point: Vector2) -> Vector2:
 	var from_center := point - _circle_center()
 	return _circle_center() + from_center.limit_length(_usable_radius())
-# which scene to spawn for each fish name
-const FISH_SCENES : Dictionary = {
-	"Hungry-fish": preload("res://Props/hungryFish.tscn"),
-	"Swordfish": preload("res://Props/hungryFish.tscn"),  # placeholder until you make a swordfish scene
-}
+# (Which scene to spawn for each fish type now lives in Fishes.FISHESPOOL, in Scripts/fishes.gd.)
 
+# true while the fish button's timer is running after a click.
 var butt := false
 
 func _ready() -> void:
@@ -40,6 +43,7 @@ func _count_drawn(fish_name: String) -> int:
 			count += 1
 	return count
 
+# Called when the fishing timer ends: makes the fish sprites match Fishes.yourFished.
 func _reloadSprites() -> void:
 	# everything was sold: remove every fish, wherever it is
 	if Fishes.yourFished.is_empty():
@@ -51,19 +55,28 @@ func _reloadSprites() -> void:
 	for fishName in Fishes.yourFished:
 		var newCount = Fishes.yourFished[fishName] - _count_drawn(fishName)
 		for j in newCount:
-			var instance = FISH_SCENES[fishName].instantiate()
+			# Create a new fish, tell it its type, and add it to the tank
+			# (its _ready then picks a home inside the circle).
+			var instance = load(Fishes.FISHESPOOL[fishName].scene).instantiate()
 			instance.fish_name = fishName
 			add_child(instance)
 
+# Connected to the fish button's pressed signal.
 func _on_button_pressed() -> void:
+	# NOTE: count never finds any fish (see _process), so this check is always true.
+	# The fish button already checks the limit, so this can be just: butt = true
 	if count <= Globals.fishTankSize:
 		butt = true
 
+# Connected to the fish button's Timer: when it ends, spawn the new fish.
 func _on_timer_timeout() -> void:
 	if butt:
 		butt = false
 		_reloadSprites()
 		
+# NOTE: this doesn't work and can be deleted. get_parent() is Main, not the fish tank,
+# so it never finds any fish, and count is never reset to 0.
+# tank_counter.gd already counts the fish in the tank.
 func _process(delta: float) -> void:
 
 	for child in get_parent().get_children():  # the parent is FishTank

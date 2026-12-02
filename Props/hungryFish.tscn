@@ -10,6 +10,7 @@ height = 52.0
 
 [node name="HungryFish" type="Node2D"]
 script = ExtResource("1_2yy6w")
+mate_chance = 100.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_7dww2")
