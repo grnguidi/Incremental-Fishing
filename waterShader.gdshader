@@ -9,7 +9,7 @@ uniform sampler2D screen_content : hint_screen_texture;
 // How fast the noise scrolls, per second (x = sideways, y = downward).
 uniform vec2 speed = vec2(0.03, 0.07);
 // How much the noise shifts the picture behind the water.
-uniform float wave_strength = 2;
+uniform float wave_strength = 2.0;
 
 // Runs once for every pixel of the water sprite.
 void fragment() {

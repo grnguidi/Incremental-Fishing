@@ -1,16 +1,13 @@
 extends Label
-# Lists how many fish of each type you own, one per line, e.g. "Hungry-fish: 3".
+# Lists how many fish of each type the player owns, one per line, e.g. "Hungry-fish: 3".
 
-func _process(delta: float) -> void:
-	# Build one line per fish type.
-	if !Fishes.yourFished.is_empty():
-		var output = ""
-		for i in Fishes.yourFished:
-			# The line break inside the quotes puts each fish type on its own line.
-			output += "%s: %s
-			" % [i, Fishes.yourFished[i]]
-		text = output
-	
-	else:
-		# No fish at all.
+
+func _process(_delta: float) -> void:
+	if Fishes.owned_fish.is_empty():
 		text = "empty tank!"
+		return
+
+	var lines := PackedStringArray()
+	for fish_type in Fishes.owned_fish:
+		lines.append("%s: %d" % [fish_type, Fishes.owned_fish[fish_type]])
+	text = "\n".join(lines)

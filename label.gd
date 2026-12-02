@@ -1,11 +1,6 @@
 extends Label
-# Shows your current money.
+# Shows the player's money.
 
 
-# Show the money as soon as the game starts...
-func _ready() -> void:
-	text = str(Globals.money)
-
-# ...and keep it updated every frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	text = str(Globals.money)

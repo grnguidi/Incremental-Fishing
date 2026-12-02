@@ -46,45 +46,45 @@ script = ExtResource("1_0fbet")
 position = Vector2(900, 450)
 script = ExtResource("2_fj5cn")
 
-[node name="tankLabel" type="Label" parent="FishTank"]
+[node name="FishListLabel" type="Label" parent="FishTank"]
 offset_left = -332.0
 offset_top = -72.0
 offset_right = -171.0
 offset_bottom = 98.0
 script = ExtResource("4_ee4bf")
 
-[node name="water" type="Sprite2D" parent="FishTank"]
+[node name="Water" type="Sprite2D" parent="FishTank"]
 clip_children = 1
 z_index = -1
 position = Vector2(0.999979, -1.49998)
 scale = Vector2(5.09375, 6.10938)
 texture = ExtResource("3_sky72")
 
-[node name="waterShader" type="Sprite2D" parent="FishTank/water"]
+[node name="WaterShader" type="Sprite2D" parent="FishTank/Water"]
 material = SubResource("ShaderMaterial_eh0v1")
 scale = Vector2(2, 2)
 texture = ExtResource("3_sky72")
 
-[node name="Area2D" type="Area2D" parent="FishTank"]
+[node name="GlassWall" type="Area2D" parent="FishTank"]
 disable_mode = 1
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="FishTank/Area2D"]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="FishTank/GlassWall"]
 polygon = PackedVector2Array(-135, -99, 135, -101, 158, 32, 118, 160, 14, 188, -117, 148, -149, 52, -138, -94, -149, -98, -154, 113, -80, 186, 89, 192, 164, 109, 157, -59, 125, -119, -151, -99)
 
-[node name="Area2D2" type="Area2D" parent="FishTank"]
+[node name="SwimArea" type="Area2D" parent="FishTank"]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FishTank/Area2D2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FishTank/SwimArea"]
 position = Vector2(3, 37)
 shape = SubResource("CircleShape2D_sky72")
 
-[node name="tankCounter" type="Label" parent="FishTank"]
+[node name="FishCounterLabel" type="Label" parent="FishTank"]
 offset_left = -250.0
 offset_top = 116.0
 offset_right = -172.0
 offset_bottom = 154.0
 script = ExtResource("6_0ytqx")
 
-[node name="Label" type="Label" parent="."]
+[node name="MoneyLabel" type="Label" parent="."]
 layout_mode = 0
 offset_left = 13.0
 offset_top = 12.0
@@ -92,7 +92,7 @@ offset_right = 379.0
 offset_bottom = 178.0
 script = ExtResource("2_62e2m")
 
-[node name="fishButton" type="Button" parent="."]
+[node name="FishButton" type="Button" parent="."]
 layout_mode = 0
 offset_left = 766.0
 offset_top = 28.0
@@ -101,10 +101,10 @@ offset_bottom = 170.0
 text = "fish"
 script = ExtResource("3_qtu10")
 
-[node name="Timer" type="Timer" parent="fishButton"]
+[node name="FishingTimer" type="Timer" parent="FishButton"]
 wait_time = 1.5
 
-[node name="ProgressBar" type="ProgressBar" parent="fishButton"]
+[node name="FishingProgressBar" type="ProgressBar" parent="FishButton"]
 layout_mode = 0
 offset_left = 1.0
 offset_top = 150.0
@@ -113,7 +113,7 @@ offset_bottom = 177.0
 max_value = 150.0
 show_percentage = false
 
-[node name="sellButton" type="Button" parent="."]
+[node name="SellAllButton" type="Button" parent="."]
 layout_mode = 0
 offset_left = 776.0
 offset_top = 219.0
@@ -128,6 +128,5 @@ position = Vector2(355, 120)
 [node name="Aquarium2" parent="." instance=ExtResource("7_iy58a")]
 position = Vector2(110, 123)
 
-[connection signal="pressed" from="fishButton" to="FishTank" method="_on_button_pressed"]
-[connection signal="timeout" from="fishButton/Timer" to="FishTank" method="_on_timer_timeout"]
-[connection signal="timeout" from="fishButton/Timer" to="fishButton" method="_on_timer_timeout"]
+[connection signal="timeout" from="FishButton/FishingTimer" to="FishTank" method="_on_fishing_timer_timeout"]
+[connection signal="timeout" from="FishButton/FishingTimer" to="FishButton" method="_on_fishing_timer_timeout"]

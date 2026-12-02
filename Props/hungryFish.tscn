@@ -10,17 +10,17 @@ height = 52.0
 
 [node name="HungryFish" type="Node2D"]
 script = ExtResource("1_2yy6w")
-mate_chance = 100.0
+breed_chance = 100.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_7dww2")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="ClickArea" type="Area2D" parent="."]
 script = ExtResource("3_hdjuj")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
 shape = SubResource("CapsuleShape2D_mbhpe")
 
-[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
-[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
-[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
+[connection signal="input_event" from="ClickArea" to="." method="_on_click_area_input_event"]
+[connection signal="mouse_entered" from="ClickArea" to="." method="_on_click_area_mouse_entered"]
+[connection signal="mouse_exited" from="ClickArea" to="." method="_on_click_area_mouse_exited"]

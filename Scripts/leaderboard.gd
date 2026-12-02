@@ -3,7 +3,7 @@ extends Node
 # Both functions use await, so call them with await too: var ok = await Leaderboard.submit_score(...)
 
 # Address of the API on Render.
-const API_URL = "https://fishing-leaderboard.onrender.com"  # change to your live URL after Step 8
+const API_URL = "https://fishing-leaderboard.onrender.com"
 
 # Sends one score. Returns true if the API saved it (status 201).
 func submit_score(player_name: String, money: int) -> bool:
