@@ -7,12 +7,8 @@ extends Button
 
 func _pressed() -> void:
 	# Add the price of every fish owned.
-	for fish_type in Fishes.owned_fish:
-		Globals.money += Fishes.price_of(fish_type) * Fishes.owned_fish[fish_type]
-
-	# Everything is sold: empty the records and remove every fish node.
-	Fishes.owned_fish.clear()
-	fish_tank.remove_all_fish()
+	for fish in get_tree().get_nodes_in_group("fish"):
+		fish.sell()
 
 	# Send the score, then print the top 10 in the Output panel.
 	# (await waits for the server without freezing the game.)

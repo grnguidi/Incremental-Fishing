@@ -1,6 +1,12 @@
 extends Node
 # Autoload "Fishes": every fish type, and how many of each the player owns.
-
+enum Rarity { COMMON, UNCOMMON, RARE, LEGENDARY }
+const RARITY_WEIGHTS := {
+	Rarity.COMMON: 70,
+	Rarity.UNCOMMON: 22,
+	Rarity.RARE: 7,
+	Rarity.LEGENDARY: 1,
+}
 # Emitted by the fish button when a fish is caught.
 signal fish_caught
 
@@ -9,8 +15,8 @@ signal fish_caught
 # Scenes are stored as paths and loaded with load(): a preload() here would cause a cyclic
 # reference, because the fish scripts use this autoload too.
 const FISH_TYPES: Dictionary = {
-	"Hungry-fish": {"price": 1, "scene": "res://Props/hungryFish.tscn"},
-	"Swordfish": {"price": 2, "scene": "res://Props/swordfish.tscn"},
+	"Hungry-fish": {"scene": "res://Props/hungryFish.tscn", "rarity" : Rarity.COMMON },
+	"Swordfish": {"scene": "res://Props/swordfish.tscn", "rarity" : Rarity.UNCOMMON},
 }
 
 # How many fish of each type the player owns, e.g. {"Hungry-fish": 3}.
@@ -30,16 +36,34 @@ func remove_fish(fish_type: String, amount := 1) -> void:
 	if owned_fish[fish_type] <= 0:
 		owned_fish.erase(fish_type)
 
-
-func price_of(fish_type: String) -> int:
-	return FISH_TYPES[fish_type].price
-
-
 # The scene for a fish type, ready to instantiate().
 func scene_for(fish_type: String) -> PackedScene:
 	return load(FISH_TYPES[fish_type].scene) as PackedScene
 
 
-# A random fish type, for catching. Every type has the same chance.
+# A random fish type: first roll a rarity tier, then pick any fish of that tier.
 func random_fish_type() -> String:
-	return FISH_TYPES.keys().pick_random()
+	# Only tiers that have at least one fish can be rolled.
+	var tier_weights := {}
+	for fish_type in FISH_TYPES:
+		var rarity = FISH_TYPES[fish_type].rarity
+		tier_weights[rarity] = RARITY_WEIGHTS[rarity]
+
+	var rarity = _weighted_pick(tier_weights)
+	var fish_of_that_rarity := FISH_TYPES.keys().filter(
+		func(fish_type): return FISH_TYPES[fish_type].rarity == rarity
+	)
+	return fish_of_that_rarity.pick_random()
+
+
+# Picks a key from {key: weight}; bigger weights come up more often.
+func _weighted_pick(weights: Dictionary) -> Variant:
+	var total := 0.0
+	for key in weights:
+		total += weights[key]
+	var roll := randf() * total
+	for key in weights:
+		roll -= weights[key]
+		if roll < 0:
+			return key
+	return weights.keys().back()  # only reached by rounding errors

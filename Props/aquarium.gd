@@ -24,9 +24,7 @@ func contains_point(global_point: Vector2) -> bool:
 # Sells only the fish living in this aquarium.
 func sell_fish() -> void:
 	for fish in get_fish():
-		Globals.money += Fishes.price_of(fish.fish_type)
-		Fishes.remove_fish(fish.fish_type)
-		fish.queue_free()
+		fish.sell()
 
 
 # Draws the red and green areas when show_areas is on (for tuning).

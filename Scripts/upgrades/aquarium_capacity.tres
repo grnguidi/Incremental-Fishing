@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource("1_h3mph")
-extra_capacity = 2
+extra_capacity = 1
 display_name = "Aquarium capacity"
 description = "Every aquarium holds 2 more fish"
 base_cost = 10
-cost_multiplier = 1.5
-max_level = 1
+cost_multiplier = 2.0
+max_level = 4
 metadata/_custom_type_script = "uid://cx1mic2jdst5a"

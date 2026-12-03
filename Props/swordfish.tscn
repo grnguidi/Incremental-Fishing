@@ -13,6 +13,10 @@ script = ExtResource("1_sword")
 base_swim_speed = 70.0
 bob_height = 3.0
 max_rest = 0.4
+breed_interval = 5.0
+breed_chance = 25.0
+min_price = 2
+max_price = 5
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_sword")

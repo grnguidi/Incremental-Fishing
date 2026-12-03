@@ -1,13 +1,13 @@
-[gd_scene load_steps=20 format=3 uid="uid://chttxmwnc7pbt"]
+[gd_scene load_steps=21 format=3 uid="uid://chttxmwnc7pbt"]
 
 [ext_resource type="Script" uid="uid://dme046x30ebs5" path="res://control.gd" id="1_0fbet"]
 [ext_resource type="Script" uid="uid://cdnuc0pyitqus" path="res://label.gd" id="2_62e2m"]
 [ext_resource type="Script" uid="uid://b8ebdimmm446j" path="res://fish_tank.gd" id="2_fj5cn"]
-[ext_resource type="Script" uid="uid://bx2y57ip8wuge" path="res://button.gd" id="3_qtu10"]
+[ext_resource type="Script" uid="uid://bx2y57ip8wuge" path="res://fishButton.gd" id="3_qtu10"]
 [ext_resource type="Texture2D" uid="uid://b456b5px8itxt" path="res://Sprites/water.png" id="3_sky72"]
 [ext_resource type="Shader" uid="uid://dqa8b7cpu5guo" path="res://waterShader.gdshader" id="4_0ytqx"]
 [ext_resource type="Script" uid="uid://046w3gttp8y2" path="res://label_2.gd" id="4_ee4bf"]
-[ext_resource type="Script" uid="uid://rl4inn5x4k2g" path="res://button_2.gd" id="5_kbped"]
+[ext_resource type="Script" uid="uid://rl4inn5x4k2g" path="res://sellButton.gd" id="5_kbped"]
 [ext_resource type="Script" uid="uid://bs1fw0f65uvxx" path="res://tank_counter.gd" id="6_0ytqx"]
 [ext_resource type="PackedScene" uid="uid://dr1lbrfyot3wi" path="res://Props/aquarium.tscn" id="7_iy58a"]
 [ext_resource type="Script" uid="uid://b57dfbuvututi" path="res://Scripts/upgradeButton.gd" id="11_g31lc"]
@@ -15,6 +15,7 @@
 [ext_resource type="Resource" uid="uid://b7ci3fd65ahnr" path="res://Scripts/upgrades/tank_capacity.tres" id="12_knq72"]
 [ext_resource type="Resource" uid="uid://b2umhgho4xk1w" path="res://Scripts/upgrades/aquarium_capacity.tres" id="13_xvdhi"]
 [ext_resource type="Resource" uid="uid://y03avy2bv5wd" path="res://Scripts/upgrades/new_aquarium.tres" id="14_oq4si"]
+[ext_resource type="Script" uid="uid://bg2ppnetrv5qr" path="res://fish_info_popup.gd" id="16_xvdhi"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_pxugv"]
 noise_type = 2
@@ -195,6 +196,24 @@ offset_top = 7.0
 offset_right = 161.0
 offset_bottom = 47.0
 text = "Upgrades"
+
+[node name="FishInfoPopup" type="PopupPanel" parent="."]
+script = ExtResource("16_xvdhi")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="FishInfoPopup"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NameLabel" type="Label" parent="FishInfoPopup/VBoxContainer"]
+layout_mode = 2
+
+[node name="PriceLabel" type="Label" parent="FishInfoPopup/VBoxContainer"]
+layout_mode = 2
+
+[node name="SellButton" type="Button" parent="FishInfoPopup/VBoxContainer"]
+layout_mode = 2
+text = "Sell
+"
 
 [connection signal="timeout" from="FishButton/FishingTimer" to="FishTank" method="_on_fishing_timer_timeout"]
 [connection signal="timeout" from="FishButton/FishingTimer" to="FishButton" method="_on_fishing_timer_timeout"]
