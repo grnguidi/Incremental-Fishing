@@ -4,11 +4,14 @@ extends PanelContainer
 
 @export var toggle_button: Button  # drag the "Upgrades" button here in the Inspector
 @export var slide_time := 0.25     # seconds the slide takes
+@export var money_label: Label
 
 var is_open := false
 var tween: Tween
 var butPos: bool
+var labelPos: bool
 var originalButX : int
+var origanalLabelX : int
 
 func _ready() -> void:
 	toggle_button.pressed.connect(toggle)
@@ -16,6 +19,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	position.x = -size.x
 	butPos = true
+	labelPos = true
 
 func toggle() -> void:
 	is_open = !is_open
@@ -28,8 +32,13 @@ func toggle() -> void:
 	
 	if butPos:
 		butPos = false
+		labelPos = false	
 		originalButX = toggle_button.position.x 
+		origanalLabelX = money_label.position.x
+		money_label.position.x = size.x + toggle_button.size.x + 10
 		toggle_button.position.x = size.x + 10
 	else:
 		butPos = true	
+		labelPos = true
 		toggle_button.position.x = originalButX
+		money_label.position.x = origanalLabelX
