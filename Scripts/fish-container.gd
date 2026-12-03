@@ -6,7 +6,6 @@ extends Node2D
 
 @export var max_fish := 5  # the limit; set it per tank/aquarium in the Inspector
 
-
 # The fish living here right now.
 func get_fish() -> Array:
 	var result := []

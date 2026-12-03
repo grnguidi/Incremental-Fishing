@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://chttxmwnc7pbt"]
+[gd_scene load_steps=20 format=3 uid="uid://chttxmwnc7pbt"]
 
 [ext_resource type="Script" uid="uid://dme046x30ebs5" path="res://control.gd" id="1_0fbet"]
 [ext_resource type="Script" uid="uid://cdnuc0pyitqus" path="res://label.gd" id="2_62e2m"]
@@ -10,6 +10,11 @@
 [ext_resource type="Script" uid="uid://rl4inn5x4k2g" path="res://button_2.gd" id="5_kbped"]
 [ext_resource type="Script" uid="uid://bs1fw0f65uvxx" path="res://tank_counter.gd" id="6_0ytqx"]
 [ext_resource type="PackedScene" uid="uid://dr1lbrfyot3wi" path="res://Props/aquarium.tscn" id="7_iy58a"]
+[ext_resource type="Script" uid="uid://b57dfbuvututi" path="res://Scripts/upgradeButton.gd" id="11_g31lc"]
+[ext_resource type="Script" uid="uid://0g2cw0an7hjl" path="res://upgrade_panel.gd" id="11_knq72"]
+[ext_resource type="Resource" uid="uid://b7ci3fd65ahnr" path="res://Scripts/upgrades/tank_capacity.tres" id="12_knq72"]
+[ext_resource type="Resource" uid="uid://b2umhgho4xk1w" path="res://Scripts/upgrades/aquarium_capacity.tres" id="13_xvdhi"]
+[ext_resource type="Resource" uid="uid://y03avy2bv5wd" path="res://Scripts/upgrades/new_aquarium.tres" id="14_oq4si"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_pxugv"]
 noise_type = 2
@@ -43,14 +48,15 @@ mouse_filter = 2
 script = ExtResource("1_0fbet")
 
 [node name="FishTank" type="Node2D" parent="."]
-position = Vector2(900, 450)
+position = Vector2(975, 307)
 script = ExtResource("2_fj5cn")
+max_fish = 3
 
 [node name="FishListLabel" type="Label" parent="FishTank"]
-offset_left = -332.0
-offset_top = -72.0
-offset_right = -171.0
-offset_bottom = 98.0
+offset_left = -335.0
+offset_top = -190.0
+offset_right = -175.0
+offset_bottom = 60.0
 script = ExtResource("4_ee4bf")
 
 [node name="Water" type="Sprite2D" parent="FishTank"]
@@ -78,27 +84,29 @@ position = Vector2(3, 37)
 shape = SubResource("CircleShape2D_sky72")
 
 [node name="FishCounterLabel" type="Label" parent="FishTank"]
-offset_left = -250.0
-offset_top = 116.0
-offset_right = -172.0
-offset_bottom = 154.0
+offset_left = -40.0
+offset_top = 205.0
+offset_right = 40.0
+offset_bottom = 235.0
+horizontal_alignment = 1
 script = ExtResource("6_0ytqx")
 
 [node name="MoneyLabel" type="Label" parent="."]
 layout_mode = 0
-offset_left = 13.0
-offset_top = 12.0
-offset_right = 379.0
-offset_bottom = 178.0
+offset_left = 152.0
+offset_top = 8.0
+offset_right = 400.0
+offset_bottom = 48.0
+vertical_alignment = 1
 script = ExtResource("2_62e2m")
 
 [node name="FishButton" type="Button" parent="."]
 layout_mode = 0
-offset_left = 766.0
-offset_top = 28.0
-offset_right = 1138.0
-offset_bottom = 170.0
-text = "fish"
+offset_left = 640.0
+offset_top = 12.0
+offset_right = 890.0
+offset_bottom = 72.0
+text = "Fish"
 script = ExtResource("3_qtu10")
 
 [node name="FishingTimer" type="Timer" parent="FishButton"]
@@ -106,27 +114,86 @@ wait_time = 1.5
 
 [node name="FishingProgressBar" type="ProgressBar" parent="FishButton"]
 layout_mode = 0
-offset_left = 1.0
-offset_top = 150.0
-offset_right = 375.0
-offset_bottom = 177.0
+offset_top = 64.0
+offset_right = 250.0
+offset_bottom = 84.0
 max_value = 150.0
 show_percentage = false
 
 [node name="SellAllButton" type="Button" parent="."]
 layout_mode = 0
-offset_left = 776.0
-offset_top = 219.0
-offset_right = 1132.0
-offset_bottom = 304.0
-text = "Sell"
+offset_left = 900.0
+offset_top = 12.0
+offset_right = 1140.0
+offset_bottom = 72.0
+text = "Sell all"
 script = ExtResource("5_kbped")
 
-[node name="Aquarium" parent="." instance=ExtResource("7_iy58a")]
-position = Vector2(355, 120)
+[node name="AquariumFirst" parent="." instance=ExtResource("7_iy58a")]
+position = Vector2(100, 150)
 
-[node name="Aquarium2" parent="." instance=ExtResource("7_iy58a")]
-position = Vector2(110, 123)
+[node name="aquarium_slots" type="Node2D" parent="." groups=["aquarium_slots"]]
+position = Vector2(260, 150)
+
+[node name="aquarium_slots2" type="Node2D" parent="." groups=["aquarium_slots"]]
+position = Vector2(420, 150)
+
+[node name="aquarium_slots3" type="Node2D" parent="." groups=["aquarium_slots"]]
+position = Vector2(100, 380)
+
+[node name="aquarium_slots4" type="Node2D" parent="." groups=["aquarium_slots"]]
+position = Vector2(260, 380)
+
+[node name="aquarium_slots5" type="Node2D" parent="." groups=["aquarium_slots"]]
+position = Vector2(420, 380)
+
+[node name="UpgradePanel" type="PanelContainer" parent="." node_paths=PackedStringArray("toggle_button")]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+script = ExtResource("11_knq72")
+toggle_button = NodePath("../UpgradesToggle")
+
+[node name="UpgradeTabs" type="TabContainer" parent="UpgradePanel"]
+layout_mode = 2
+current_tab = 0
+
+[node name="Aquarium" type="VBoxContainer" parent="UpgradePanel/UpgradeTabs"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="AquariumCapacityButton" type="Button" parent="UpgradePanel/UpgradeTabs/Aquarium"]
+layout_mode = 2
+text = "Aquarium capacity"
+script = ExtResource("11_g31lc")
+upgrade = ExtResource("13_xvdhi")
+
+[node name="NewAquariumButton" type="Button" parent="UpgradePanel/UpgradeTabs/Aquarium"]
+layout_mode = 2
+text = "New aquarium"
+script = ExtResource("11_g31lc")
+upgrade = ExtResource("14_oq4si")
+
+[node name="Fish tank" type="VBoxContainer" parent="UpgradePanel/UpgradeTabs"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="TankCapacityButton" type="Button" parent="UpgradePanel/UpgradeTabs/Fish tank"]
+layout_mode = 2
+text = "Fish tank capacity"
+script = ExtResource("11_g31lc")
+upgrade = ExtResource("12_knq72")
+
+[node name="UpgradesToggle" type="Button" parent="."]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 7.0
+offset_right = 161.0
+offset_bottom = 47.0
+text = "Upgrades"
 
 [connection signal="timeout" from="FishButton/FishingTimer" to="FishTank" method="_on_fishing_timer_timeout"]
 [connection signal="timeout" from="FishButton/FishingTimer" to="FishButton" method="_on_fishing_timer_timeout"]

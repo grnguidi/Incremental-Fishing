@@ -10,6 +10,8 @@ extends FishContainer
 
 
 func _ready() -> void:
+	# Join the "fish_tank" group so upgrades can find the tank (see fishTankUpgrade.gd).
+	add_to_group("fish_tank")
 	# When fish overlap, only the one on top gets grabbed by a click.
 	get_viewport().physics_object_picking_sort = true
 	get_viewport().physics_object_picking_first_only = true
