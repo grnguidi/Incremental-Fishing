@@ -1,2 +1,8 @@
 extends Control
-# Script on the root "Main" node. Empty for now: the game logic lives in the child nodes' scripts.
+# Script on the root "Main" node: loads the saved game once the whole scene is ready.
+
+
+# A parent's _ready() runs after all its children's, so by now the fish tank,
+# the aquariums and the slots all exist.
+func _ready() -> void:
+	SaveGame.load_game()
