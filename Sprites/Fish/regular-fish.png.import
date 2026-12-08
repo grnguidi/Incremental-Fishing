@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://s2m3e2eecg04"
-path="res://.godot/imported/hungry fish.png-4807389c196a2b58d1258a3952f57c70.ctex"
+uid="uid://dy41n3kg86tuj"
+path="res://.godot/imported/regular-fish.png-e728ef5c4407765312341fbafcb823c6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/hungry fish.png"
-dest_files=["res://.godot/imported/hungry fish.png-4807389c196a2b58d1258a3952f57c70.ctex"]
+source_file="res://Sprites/Fish/regular-fish.png"
+dest_files=["res://.godot/imported/regular-fish.png-e728ef5c4407765312341fbafcb823c6.ctex"]
 
 [params]
 

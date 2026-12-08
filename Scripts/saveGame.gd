@@ -137,7 +137,7 @@ func _find_or_create_container(main: Node, path: String) -> FishContainer:
 # Recreates one saved fish in its container.
 func _load_fish(main: Node, saved: Dictionary) -> void:
 	var fish_type: String = saved.type
-	if !Fishes.FISH_TYPES.has(fish_type):
+	if !Fishes.fish_types.has(fish_type):
 		return  # a fish type that was removed from the game
 	var container := main.get_node_or_null(saved.container) as FishContainer
 	if container == null:

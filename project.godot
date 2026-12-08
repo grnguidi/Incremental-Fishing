@@ -21,6 +21,7 @@ Globals="*res://Scripts/Globals.gd"
 Fishes="*res://Scripts/fishes.gd"
 Leaderboard="*res://Scripts/leaderboard.gd"
 Upgrades="*res://Scripts/upgrades/upgradeManager.gd"
+SaveGame="*res://Scripts/saveGame.gd"
 
 [rendering]
 

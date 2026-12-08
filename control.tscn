@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://chttxmwnc7pbt"]
+[gd_scene load_steps=22 format=3 uid="uid://chttxmwnc7pbt"]
 
 [ext_resource type="Script" uid="uid://dme046x30ebs5" path="res://control.gd" id="1_0fbet"]
 [ext_resource type="Script" uid="uid://cdnuc0pyitqus" path="res://label.gd" id="2_62e2m"]
@@ -16,6 +16,7 @@
 [ext_resource type="Resource" uid="uid://b2umhgho4xk1w" path="res://Scripts/upgrades/aquarium_capacity.tres" id="13_xvdhi"]
 [ext_resource type="Resource" uid="uid://y03avy2bv5wd" path="res://Scripts/upgrades/new_aquarium.tres" id="14_oq4si"]
 [ext_resource type="Script" uid="uid://bg2ppnetrv5qr" path="res://fish_info_popup.gd" id="16_xvdhi"]
+[ext_resource type="Script" uid="uid://dv3j2on3pt75g" path="res://newgame.gd" id="17_oq4si"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_pxugv"]
 noise_type = 2
@@ -216,6 +217,16 @@ layout_mode = 2
 layout_mode = 2
 text = "Sell
 "
+
+[node name="newgame" type="Button" parent="."]
+layout_mode = 0
+offset_left = 920.0
+offset_top = 96.0
+offset_right = 1092.0
+offset_bottom = 137.0
+text = "NEWGAME - TEST
+"
+script = ExtResource("17_oq4si")
 
 [connection signal="timeout" from="FishButton/FishingTimer" to="FishTank" method="_on_fishing_timer_timeout"]
 [connection signal="timeout" from="FishButton/FishingTimer" to="FishButton" method="_on_fishing_timer_timeout"]

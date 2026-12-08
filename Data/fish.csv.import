@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://ded6ye1r5t0by"
+
+[deps]
+
+files=["res://Data/fish.name.translation", "res://Data/fish.rarity.translation", "res://Data/fish.min.translation", "res://Data/fish.max.translation", "res://Data/fish.swim.translation", "res://Data/fish.breed.translation", "res://Data/fish.breed.translation"]
+
+source_file="res://Data/fish.csv"
+dest_files=["res://Data/fish.name.translation", "res://Data/fish.rarity.translation", "res://Data/fish.min.translation", "res://Data/fish.max.translation", "res://Data/fish.swim.translation", "res://Data/fish.breed.translation", "res://Data/fish.breed.translation"]
+
+[params]
+
+compress=true
+delimiter=0

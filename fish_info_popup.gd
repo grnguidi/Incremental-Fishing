@@ -23,7 +23,7 @@ func show_for(new_fish: Fish, screen_position: Vector2) -> void:
 	fish.is_paused = true
 	fish.tree_exiting.connect(hide)  # if this fish is sold some other way, close the popup
 
-	name_label.text = fish.fish_type.replace("-", " ")
+	Fishes.display_name(fish.fish_type)
 	price_label.text = "Price: $%d" % fish.price
 
 	position = Vector2i(screen_position)  # open where the mouse is

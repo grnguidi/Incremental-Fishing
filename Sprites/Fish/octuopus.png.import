@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://p1to0p562n2g"
-path="res://.godot/imported/swordfish.png-d336662f90398cdc7a3b86e2e69c95ab.ctex"
+uid="uid://blehe6cw7g3a7"
+path="res://.godot/imported/octuopus.png-7801e3cf07e5a0875a1082871975a739.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/swordfish.png"
-dest_files=["res://.godot/imported/swordfish.png-d336662f90398cdc7a3b86e2e69c95ab.ctex"]
+source_file="res://Sprites/Fish/octuopus.png"
+dest_files=["res://.godot/imported/octuopus.png-7801e3cf07e5a0875a1082871975a739.ctex"]
 
 [params]
 

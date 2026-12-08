@@ -9,5 +9,5 @@ func _process(_delta: float) -> void:
 
 	var lines := PackedStringArray()
 	for fish_type in Fishes.owned_fish:
-		lines.append("%s: %d" % [fish_type, Fishes.owned_fish[fish_type]])
+		lines.append("%s: %d" % [Fishes.display_name(fish_type), Fishes.owned_fish[fish_type]])
 	text = "\n".join(lines)

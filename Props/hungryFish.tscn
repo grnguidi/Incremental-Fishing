@@ -1,22 +1,28 @@
-[gd_scene load_steps=5 format=3 uid="uid://cwo751ea2cln0"]
+[gd_scene load_steps=5 format=3 uid="uid://4xotfdowg58n"]
 
-[ext_resource type="Script" uid="uid://gbmyjpcr28dn" path="res://Props/hungry_fish.gd" id="1_2yy6w"]
-[ext_resource type="Texture2D" uid="uid://s2m3e2eecg04" path="res://Sprites/hungry fish.png" id="1_7dww2"]
+[ext_resource type="Texture2D" uid="uid://3hmr7qlvuoji" path="res://Sprites/Fish/hungry_fish.png" id="2_hdjuj"]
 [ext_resource type="Script" uid="uid://8p36djc2kfjl" path="res://Props/area_2d.gd" id="3_hdjuj"]
 
+[sub_resource type="GDScript" id="GDScript_2yy6w"]
+script/source = "extends Fish
+# Hungry-fish: uses the shared Fish behavior (Scripts/fish.gd) as it is.
+# Its sprite and settings (speed, breed chance...) are set in hungryFish.tscn.
+# Add code here for anything only the hungry fish should do.
+"
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mbhpe"]
-radius = 26.0
-height = 52.0
+radius = 11.0
+height = 22.0
 
 [node name="HungryFish" type="Node2D"]
-script = ExtResource("1_2yy6w")
+script = SubResource("GDScript_2yy6w")
 breed_interval = 10.0
 breed_chance = 10.0
 min_price = 1
 max_price = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("1_7dww2")
+texture = ExtResource("2_hdjuj")
 
 [node name="ClickArea" type="Area2D" parent="."]
 script = ExtResource("3_hdjuj")

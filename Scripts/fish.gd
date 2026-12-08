@@ -55,6 +55,7 @@ var price : int
 # Runs once when the fish is added to the game.
 # (A fish type that needs its own _ready() must call super() first, or none of this runs.)
 func _ready() -> void:
+	_apply_fish_table_row()
 	# Join the "fish" group so other scripts can find every fish.
 	add_to_group("fish")
 	swim_speed = base_swim_speed
@@ -265,4 +266,30 @@ func sell() -> void:
 	Globals.money += price
 	Fishes.remove_fish(fish_type)
 	queue_free()
+	
+# Takes this fish's settings and sprite from the fish table (Data/fish.csv).
+func _apply_fish_table_row() -> void:
+	var data: Dictionary = Fishes.fish_types.get(fish_type, {})
+	if data.is_empty():
+		push_warning("Unknown fish type: " + fish_type)
+		return
+
+	base_swim_speed = data.swim_speed
+	breed_chance = data.breed_chance
+	breed_interval = data.breed_interval
+	# Breeding and loading a save set the price range BEFORE the fish is added,
+	# so only use the table's range if nobody set one yet.
+	if max_price == 0:
+		min_price = data.min_price
+		max_price = data.max_price
+
+	sprite.texture = load(data.sprite)
+	_fit_click_area_to_sprite()
+
+
+# Makes the click area match the sprite's size, so big and small fish are both easy to click.
+func _fit_click_area_to_sprite() -> void:
+	var shape := RectangleShape2D.new()  # a new shape per fish, so fish don't share one
+	shape.size = sprite.texture.get_size() * sprite.scale * 0.8  # a bit smaller than the picture
+	$ClickArea/CollisionShape2D.shape = shape
 	

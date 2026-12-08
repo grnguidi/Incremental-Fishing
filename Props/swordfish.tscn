@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://s1tnrnvpnedl"]
 
 [ext_resource type="Script" uid="uid://dd7rotkvn68md" path="res://Props/swordfish.gd" id="1_sword"]
-[ext_resource type="Texture2D" uid="uid://p1to0p562n2g" path="res://Sprites/swordfish.png" id="2_sword"]
+[ext_resource type="Texture2D" uid="uid://p1to0p562n2g" path="res://Sprites/Fish/swordfish.png" id="2_sword"]
 [ext_resource type="Script" uid="uid://8p36djc2kfjl" path="res://Props/area_2d.gd" id="3_area"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sword"]
